@@ -1,0 +1,7 @@
+{
+  "name": "podcast-guest-kit",
+  "version": "1.0.0",
+  "description": "Podcast guest outreach kit: fit score, pitch angles, outreach emails, guest brief, interview questions and follow-up tracker — free, in your browser.",
+  "license": "MIT",
+  "scripts": { "test": "node --test tests/guest.test.js" }
+}

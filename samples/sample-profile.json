@@ -1,0 +1,32 @@
+{
+  "guest": {
+    "name": "Alex Rivera",
+    "title": "creator-tools author and solo founder",
+    "topics": [
+      "pricing digital products",
+      "solo founder marketing",
+      "building in public",
+      "podcast sponsorships"
+    ],
+    "audienceSize": 12000,
+    "pastAppearances": [
+      "Solo Build Weekly",
+      "The Template Tapes"
+    ],
+    "hook": "I turned a $29 spreadsheet template into a six-figure solo business with no ads and no team.",
+    "bio": ""
+  },
+  "show": {
+    "showName": "The Maker’s Ledger",
+    "audienceDescription": "Indie founders and solo makers building small, profitable businesses — real revenue numbers, no hustle theatre.",
+    "audienceSize": 8500,
+    "episodeTitles": [
+      "Pricing your first digital product without guessing",
+      "Marketing as a solo founder with no ad budget",
+      "Building in public: what month 12 taught me",
+      "Newsletters that sell while you sleep",
+      "Productized services for tired freelancers",
+      "The $10k month breakdown: revenue, costs, lessons"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>The Maker’s Ledger</title>
+    <description>Indie founders and solo makers building small, profitable businesses — real revenue numbers, no hustle theatre.</description>
+    <item>
+      <title>Pricing your first digital product without guessing</title>
+      <description>A solo maker walks through pricing experiments, from $9 to $49.</description>
+      <category>pricing</category>
+      <category>digital products</category>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Marketing as a solo founder with no ad budget</title>
+      <description>Channels that work when the marketing team is one person.</description>
+      <category>solo founder</category>
+      <category>marketing</category>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Building in public: what month 12 taught me</title>
+      <description>Twelve months of public revenue reports, and what changed.</description>
+      <category>building in public</category>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Newsletters that sell while you sleep</title>
+      <description>Email lists as the quiet sales engine for small products.</description>
+      <category>email</category>
+      <category>newsletters</category>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Productized services for tired freelancers</title>
+      <description>Turning one-off client work into a repeatable offer.</description>
+      <category>freelancing</category>
+      <category>services</category>
+      <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>The $10k month breakdown: revenue, costs, lessons</title>
+      <description>A full ledger review of a first five-figure month.</description>
+      <category>revenue</category>
+      <category>solo business</category>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

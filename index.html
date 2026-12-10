@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podcast Guest Kit — Fit Score, Pitch Angles &amp; Outreach Emails</title>
+<meta name="description" content="Score podcast guest fit, generate pitch angles, outreach emails, a guest brief, interview questions and a follow-up tracker. Free, in your browser — nothing uploaded.">
+<style>
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#111827}
+  header{background:#0f172a;color:#fff;padding:20px}
+  header h1{margin:0;font-size:24px}
+  header h1 span{color:#f59e0b}
+  header p{margin:6px 0 0;color:#cbd5e1;max-width:760px}
+  main{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:20px;padding:20px;max-width:1280px;margin:0 auto;align-items:start}
+  main>*{min-width:0}
+  @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+  .panel{background:#fff;border-radius:12px;padding:18px;margin-bottom:20px}
+  .panel h2{margin:0 0 6px;font-size:18px}
+  .panel h3{margin:18px 0 6px;font-size:15px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  input,select,textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+  textarea{resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row>*{min-width:0}
+  button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600}
+  .btn-primary{background:#d97706;color:#fff}
+  .btn-dark{background:#0f172a;color:#fff}
+  .btn-ghost{background:#e5e7eb;color:#111827}
+  .btn-danger{background:#fee2e2;color:#991b1b;padding:6px 8px;font-size:13px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hint{font-size:13px;color:#475569;line-height:1.5}
+  .formula{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .tabs button{background:#e5e7eb}
+  .tabs button.active{background:#0f172a;color:#fff}
+  /* Fit score */
+  .fit-head{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+  .fit-score{font-size:52px;font-weight:800;line-height:1;color:#d97706}
+  .fit-verdict{font-size:18px;font-weight:700}
+  .fit-sub{font-size:13px;color:#475569}
+  .factor{margin:14px 0}
+  .factor .f-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+  .bar{height:10px;background:#e2e8f0;border-radius:6px;margin:5px 0;overflow:hidden}
+  .bar i{display:block;height:100%;background:#d97706;border-radius:6px}
+  .factor .f-note{font-size:13px;color:#475569;line-height:1.5}
+  /* Pitch cards */
+  .angle{border:2px solid #e2e8f0;border-radius:12px;padding:14px;margin:12px 0}
+  .angle h3{margin:0 0 6px;font-size:16px}
+  .angle .ep{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;font-size:14px;margin-top:8px;overflow-wrap:anywhere}
+  .angle p{margin:6px 0;line-height:1.55;font-size:14px}
+  /* Emails + brief + questions */
+  .email-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+  .email-box .subj{font-weight:800;margin-bottom:8px}
+  .brief{border:2px solid #0f172a;border-radius:12px;padding:20px;background:#fff}
+  .brief h2{margin:0;font-size:22px}
+  .brief .for{color:#d97706;font-weight:700;margin:4px 0 10px}
+  ul.check{list-style:none;padding:0;margin:8px 0}
+  ul.check li{padding:7px 0 7px 28px;position:relative;line-height:1.5;border-bottom:1px solid #f1f5f9;font-size:14px}
+  ul.check li:before{content:"☐";position:absolute;left:2px;color:#d97706;font-weight:700}
+  ol.questions{padding-left:22px;margin:8px 0}
+  ol.questions li{margin:10px 0;line-height:1.55;font-size:14px}
+  .qcat{display:inline-block;background:#0f172a;color:#fff;border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}
+  .table-wrap{overflow-x:auto;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #e5e7eb;padding:8px 6px;text-align:left;vertical-align:top}
+  th{background:#f8fafc}
+  .tracker input,.tracker select{padding:6px 7px;font-size:13px}
+  .tracker td{min-width:76px}
+  .tracker td.wide{min-width:118px}
+  .tracker td.act{min-width:40px}
+  .tracker th{font-size:12px}
+  footer.site-footer{max-width:1280px;margin:0 auto 30px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;text-align:center}
+  footer.site-footer a.star-link{color:#f59e0b;font-weight:600;text-decoration:none;font-size:15px}
+  footer.site-footer img{display:block}
+  @media(max-width:640px){
+    main{padding:12px;gap:14px}
+    .panel{padding:14px}
+    .row{grid-template-columns:1fr}
+    .fit-score{font-size:42px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Podcast Guest Kit <span>— fit, pitch, prep, follow up</span></h1>
+  <p>Score how well a guest fits a podcast, get 3 pitch angles, outreach + follow-up emails, a one-page guest brief, 15 interview questions, and a follow-up tracker. Runs entirely in your browser — no contact database, no scraping, nothing uploaded.</p>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <h2>1 · The show</h2>
+      <div class="tabs" role="tablist">
+        <button id="tabRss" class="active" type="button">Paste RSS feed</button>
+        <button id="tabManual" type="button">Enter manually</button>
+      </div>
+      <div id="rssMode">
+        <label for="rssText">Podcast RSS feed (XML)</label>
+        <textarea id="rssText" rows="9" spellcheck="false"></textarea>
+        <p class="hint">Open the show's RSS feed URL, copy the XML, paste it here. Episode titles, topics and dates are read locally.</p>
+      </div>
+      <div id="manualMode" hidden>
+        <label for="mShowName">Show name</label>
+        <input id="mShowName" type="text">
+        <label for="mEpisodes">Recent episode titles (one per line)</label>
+        <textarea id="mEpisodes" rows="6"></textarea>
+        <label for="mAudience">Audience description</label>
+        <input id="mAudience" type="text">
+        <label for="mLastDate">Latest episode date</label>
+        <input id="mLastDate" type="date">
+      </div>
+      <label for="showAudienceSize">Show audience size (listeners per episode, approx.)</label>
+      <input id="showAudienceSize" type="number" min="0" step="100">
+      <p class="hint" id="showSummary"></p>
+    </div>
+
+    <div class="panel">
+      <h2>2 · The guest</h2>
+      <div class="row">
+        <div><label for="gName">Guest name</label><input id="gName" type="text"></div>
+        <div><label for="gTitle">Title / role</label><input id="gTitle" type="text"></div>
+      </div>
+      <label for="gTopics">Expertise topics (one per line)</label>
+      <textarea id="gTopics" rows="4"></textarea>
+      <label for="gHook">One-line hook (their story in a sentence)</label>
+      <input id="gHook" type="text">
+      <div class="row">
+        <div><label for="gAudience">Guest audience size</label><input id="gAudience" type="number" min="0" step="100"></div>
+        <div><label for="gPast">Past appearances (one per line)</label><textarea id="gPast" rows="2"></textarea></div>
+      </div>
+      <label for="gBio">Bio (optional — leave blank to auto-build from the fields above)</label>
+      <textarea id="gBio" rows="3"></textarea>
+      <div class="actions">
+        <button class="btn-primary" id="btnSample" type="button">Reload sample</button>
+        <button class="btn-ghost" id="btnClear" type="button">Clear guest</button>
+      </div>
+      <p class="hint">Try it: change “podcast sponsorships” to “email newsletters” and watch the fit score and questions move.</p>
+    </div>
+
+    <div class="panel">
+      <h2>How the fit score works</h2>
+      <div class="formula">
+        <b>Fit = topic overlap (0–60) + audience match (0–20) + show recency (0–20)</b><br>
+        Topic overlap: share of the guest's topics that recent episodes actually cover × 60.
+        Audience match: same size band 20 · one band apart 14 · two apart 8 · further 3 · unknown 10.
+        Recency: latest episode ≤14 days ago 20 · ≤30 days 17 · ≤60 days 13 · ≤90 days 9 · ≤180 days 5 · older 2.
+        A planning aid — not a booking prediction.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="panel">
+      <h2>Fit score</h2>
+      <div class="fit-head">
+        <div class="fit-score" id="fitScore">–</div>
+        <div>
+          <div class="fit-verdict" id="fitVerdict"></div>
+          <div class="fit-sub" id="fitSub"></div>
+        </div>
+      </div>
+      <div id="fitFactors"></div>
+    </div>
+
+    <div class="panel">
+      <h2>3 pitch angles</h2>
+      <div id="angles"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Outreach emails</h2>
+      <div class="tabs">
+        <button id="tabOutreach" class="active" type="button">Outreach</button>
+        <button id="tabFollowUp" type="button">Follow-up (+7 days)</button>
+      </div>
+      <div class="email-box" id="emailBox"></div>
+      <div class="actions">
+        <button class="btn-dark" id="btnCopyEmail" type="button">Copy email</button>
+      </div>
+      <p class="hint">Personalise before sending — add one genuine line about an episode you actually listened to. Never send these in bulk.</p>
+    </div>
+
+    <div class="panel">
+      <h2>One-page guest brief</h2>
+      <div class="brief" id="brief"></div>
+      <div class="actions">
+        <button class="btn-dark" id="btnPrintBrief" type="button">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>15 interview questions</h2>
+      <p class="hint">Built from the guest's topics × the show's recent themes. Starting points for a real conversation — follow the answers, not the list.</p>
+      <ol class="questions" id="questions"></ol>
+      <div class="actions">
+        <button class="btn-dark" id="btnCopyQuestions" type="button">Copy questions</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Outreach tracker</h2>
+      <p class="hint">Follow-up date fills in automatically: contact date + 7 days.</p>
+      <div class="table-wrap">
+        <table class="tracker">
+          <thead><tr><th>Show</th><th>Contact date</th><th>Status</th><th>Follow-up</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="trackerBody"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="btnAddRow" type="button">Add show</button>
+        <button class="btn-dark" id="btnCsv" type="button">Export CSV</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <a class="star-link" href="https://github.com/mrabr381/podcast-guest-kit">★ Star on GitHub</a>
+  <a href="https://www.buymeacoffee.com/muhammadabubakar"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy me a coffee"></a>
+</footer>
+<script src="guest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
